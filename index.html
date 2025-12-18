@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Steal a Among Us</title>
+
+<style>
+@font-face {
+    font-family: "PixelOperator8";
+    src: url("fonts/PixelOperator8.ttf") format("truetype");
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "PixelOperator8", monospace;
+    color: #00ff66;
+}
+
+body {
+    background-image: url("Images/amongus need to be tiled.png");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 0;
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    text-align: center;
+}
+
+/* TITULOS */
+h1 {
+    font-size: 64px;
+    text-shadow: 0 0 12px #00ff66;
+}
+
+h2 {
+    font-size: 36px;
+    margin-top: 60px;
+}
+
+/* LINKS */
+.links a {
+    color: #00ff66;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 20px;
+}
+
+.links a:hover {
+    text-shadow: 0 0 8px #00ff66;
+}
+
+/* CLICKER */
+.clicker {
+    margin-top: 40px;
+}
+
+#amongus {
+    width: 200px;
+    image-rendering: pixelated;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+#amongus.pop {
+    transform: scale(1.25);
+}
+
+.coins {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* FANARTS */
+.gallery {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 300px;
+    image-rendering: pixelated;
+    border: 3px solid #00ff66;
+    box-shadow: 0 0 10px #00ff66;
+}
+
+/* VIDEO */
+.video {
+    margin-top: 40px;
+}
+
+iframe {
+    border: 3px solid #00ff66;
+    box-shadow: 0 0 12px #00ff66;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <h1>¡Bienvenido!</h1>
+
+    <p>🎮 Más de <b>6.000 visitas</b> en Roblox</p>
+
+    <p>
+        <b>Steal a Among Us</b> es un juego caótico donde robar, correr y dejar que no te roben
+	es muy divertido con amigos, pruebalo ahora!.
+    </p>
+
+    <div class="links">
+        <a href="https://www.roblox.com/es/games/89402563208945/Steal-a-Among-Us#!/game-instances" target="_blank">Jugar en Roblox</a> |
+        <a href="https://discord.gg/dWTxdDC8" target="_blank">Discord</a> |
+        <a href="https://youtube.com/@stealamongus?si=DsrsE7atQSJA9gTt" target="_blank">YouTube</a>
+    </div>
+
+    <!-- CLICKER -->
+    <div class="clicker">
+        <h2>Mini-Juego Clicker</h2>
+        <div class="coins">🪙 Coins: <span id="coins">0</span></div>
+        <img id="amongus" src="Images/amongus need to be tiled.png" alt="Among Us">
+        <p>Haz click para ganar coins</p>
+    </div>
+
+    <!-- FANARTS -->
+    <h2>Fanarts de la Comunidad</h2>
+    <div class="gallery">
+        <img src="Images/GarticPhone.png" alt="Fanart">
+    </div>
+
+    <!-- VIDEO -->
+    <h2>Video Destacado</h2>
+    <div class="video">
+        <iframe width="560" height="315"
+        src="https://www.youtube.com/embed/fJvmeo2mqRA"
+        allowfullscreen></iframe>
+    </div>
+
+</div>
+
+<script>
+let coins = Number(localStorage.getItem("coins")) || 0;
+
+const coinText = document.getElementById("coins");
+const amongus = document.getElementById("amongus");
+
+coinText.textContent = coins;
+
+amongus.addEventListener("click", () => {
+    coins++;
+    coinText.textContent = coins;
+    localStorage.setItem("coins", coins);
+
+    // Tween de escala
+    amongus.classList.add("pop");
+    setTimeout(() => {
+        amongus.classList.remove("pop");
+    }, 150);
+});
+</script>
+
+</body>
+</html>
